@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <p class="eyebrow">STAY ORGANIZED</p>
+      <h1>My Task Manager</h1>
+      <p class="subtitle">Plan your work and make progress every day.</p>
+    </header>
+
+    <section class="stats" aria-label="Task statistics">
+      <article class="stat-card">
+        <span class="stat-label">Total tasks</span>
+        <strong id="total-count">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Pending</span>
+        <strong id="pending-count">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong id="completed-count">0</strong>
+      </article>
+    </section>
+
+    <section class="task-panel">
+      <h2>Add a task</h2>
+
+      <form id="task-form" class="task-form">
+        <label class="visually-hidden" for="task-input">
+          Task description
+        </label>
+
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          placeholder="What do you need to do?"
+          maxlength="120"
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit">Add task</button>
+      </form>
+
+      <div class="task-toolbar">
+        <h2>Your tasks</h2>
+
+        <label class="filter-label" for="task-filter">
+          Show:
+          <select id="task-filter">
+            <option value="all">All tasks</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <p id="empty-message" class="empty-message">
+        No tasks yet. Add your first task above.
+      </p>
+    </section>
+
+    <footer class="app-footer">
+      <p>Your tasks are saved in this browser.</p>
+    </footer>
+  </main>
+</body>
+</html>
