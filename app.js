@@ -165,3 +165,28 @@ taskFilter.addEventListener(
 
 // Show the saved tasks when the application first opens.
 renderTasks();
+// Dark Mode functionality
+const themeToggle = document.getElementById("theme-toggle");
+
+// Apply the saved theme when the page loads
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    themeToggle.textContent = "☀️ Light Mode";
+}
+
+// Toggle between light and dark themes
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    const isDarkMode = document.body.classList.contains("dark-mode");
+
+    if (isDarkMode) {
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "☀️ Light Mode";
+    } else {
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "🌙 Dark Mode";
+    }
+});
