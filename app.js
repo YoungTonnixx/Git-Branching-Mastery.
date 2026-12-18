@@ -1,6 +1,7 @@
 
 const taskForm = document.querySelector("#task-form");
 const taskInput = document.querySelector("#task-input");
+const taskPriority = document.querySelector("#task-priority");
 const taskList = document.querySelector("#task-list");
 const taskFilter = document.querySelector("#task-filter");
 const emptyMessage = document.querySelector("#empty-message");
@@ -89,6 +90,11 @@ function renderTasks() {
     text.className = "task-text";
     text.textContent = task.text;
 
+    const priority = document.createElement("span");
+
+    priority.className = `task-priority ${task.priority || "medium"}`;
+    priority.textContent = `${(task.priority || "medium").toUpperCase()} PRIORITY`;
+
     const deleteButton = document.createElement("button");
 
     deleteButton.type = "button";
@@ -100,7 +106,7 @@ function renderTasks() {
       () => deleteTask(task.id)
     );
 
-    item.append(checkbox, text, deleteButton);
+    item.append(checkbox, text, priority,deleteButton);
     taskList.append(item);
   });
 
@@ -108,10 +114,12 @@ function renderTasks() {
 }
 
 // Add a new task to the task list.
-function addTask(text) {
+// Add a new task to the task list.
+function addTask(text, priority) {
   const task = {
     id: crypto.randomUUID(),
     text,
+    priority,
     completed: false
   };
 
@@ -144,16 +152,19 @@ function deleteTask(taskId) {
 }
 
 // Handle submission of the new-task form.
+// Handle submission of the new-task form.
 taskForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const text = taskInput.value.trim();
+  const priority = taskPriority.value;
 
   if (!text) return;
 
-  addTask(text);
+  addTask(text, priority);
 
   taskInput.value = "";
+  taskPriority.value = "medium";
   taskInput.focus();
 });
 

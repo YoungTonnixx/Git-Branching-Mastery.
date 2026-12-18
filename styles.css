@@ -245,3 +245,26 @@ button:hover {
     flex-direction: column;
   }
 }
+/* Task Priority Labels */
+.task-priority {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.task-priority.low {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.task-priority.medium {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.task-priority.high {
+  background-color: #fee2e2;
+  color: #991b1b;
+}

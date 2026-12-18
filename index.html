@@ -42,16 +42,26 @@
         </label>
 
         <input
-          id="task-input"
-          name="task"
-          type="text"
-          placeholder="What do you need to do?"
-          maxlength="120"
-          autocomplete="off"
-          required
-        >
+  id="task-input"
+  name="task"
+  type="text"
+  placeholder="What do you need to do?"
+  maxlength="120"
+  autocomplete="off"
+  required
+>
 
-        <button type="submit">Add task</button>
+<label class="visually-hidden" for="task-priority">
+  Task priority
+</label>
+
+<select id="task-priority" name="priority">
+  <option value="low">Low Priority</option>
+  <option value="medium" selected>Medium Priority</option>
+  <option value="high">High Priority</option>
+</select>
+
+<button type="submit">Add task</button>
       </form>
 
       <div class="task-toolbar">
